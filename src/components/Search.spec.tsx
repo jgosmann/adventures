@@ -1,43 +1,35 @@
+import { render, screen } from "@testing-library/react"
+import { http, HttpResponse } from "msw"
 import React from "react"
-import { setStaticQuery } from "../../test/mockStaticQuery"
-import { act, render, screen, waitFor } from "@testing-library/react"
-import Search from "./Search"
-import { searchApiUrl } from "../mocks/handlers"
+import { server } from "../mocks/server"
+import * as pagefind from "../../test/pagefind"
 
 describe("Search", () => {
-  beforeEach(async () => {
-    setStaticQuery({
-      site: {
-        siteMetadata: {
-          searchUrl: searchApiUrl,
-        },
-      },
-    })
-
-    await act(async () => {
-      render(<Search query="search-query" />)
-    })
+  afterEach(() => {
+    window.history.replaceState(null, "", "/")
   })
 
-  it("fetches and displays the search results", async () => {
-    await waitFor(() => {
-      expect(screen.getByText("Title page0")).toBeInTheDocument()
+  it("searches Pagefind and displays the returned previews", async () => {
+    window.history.replaceState(null, "", "/search?q=climbing")
+    pagefind.search.mockResolvedValue({
+      results: [
+        { data: async () => ({ meta: { id: "first" } }) },
+        { data: async () => ({ meta: { id: "second" } }) },
+      ],
     })
-  })
+    server.use(
+      http.get("/preview/:id", ({ params }) =>
+        HttpResponse.html(`<h2>Title ${params.id}</h2>`)
+      )
+    )
+    const { default: SearchView } = await import("./SearchView")
+    render(<SearchView />)
 
-  describe("when clicking the 'load more' button", () => {
-    beforeEach(async () => {
-      await waitFor(() => {
-        expect(screen.getByText("Load more")).toBeInTheDocument()
-      })
-      await act(async () => screen.getByText("Load more").click())
+    expect(pagefind.options).toHaveBeenCalledWith({ excerptLength: 0 })
+    expect(pagefind.search).toHaveBeenCalledWith("climbing", {
+      sort: { date: "desc" },
     })
-
-    it("loads more results", async () => {
-      await waitFor(() => {
-        expect(screen.getByText("Title page0")).toBeInTheDocument()
-        expect(screen.getByText("Title next")).toBeInTheDocument()
-      })
-    })
+    expect(await screen.findByText("Title first")).toBeInTheDocument()
+    expect(await screen.findByText("Title second")).toBeInTheDocument()
   })
 })

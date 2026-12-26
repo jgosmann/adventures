@@ -1,116 +1,79 @@
-import { render, screen } from "@testing-library/react"
-import React, { useContext, useEffect } from "react"
-import GradeContext, {
-  DefaultGradeSystems,
-  LocalStorageGradeContext,
+import { fireEvent, render, screen } from "@testing-library/react"
+import { createStore, Provider } from "jotai"
+import React from "react"
+import {
+  useBoulderingGradeSystem,
+  useSportGradeSystem,
 } from "./GradeContext"
-import { System } from "./types"
 
-describe("LocalStorageGradeContext", () => {
+describe("grade system preferences", () => {
   beforeEach(() => {
     window.localStorage.clear()
   })
 
-  const SetDefaultGradeSystems = (props: Partial<DefaultGradeSystems>) => {
-    const { setDefaultGradeSystems } = useContext(GradeContext)
-    useEffect(() => {
-      setDefaultGradeSystems(props)
-    }, [])
-    return <></>
+  const GradeSystems = () => {
+    const [bouldering, setBouldering] = useBoulderingGradeSystem()
+    const [sport, setSport] = useSportGradeSystem()
+    return (
+      <>
+        <div data-testid="bouldering">{bouldering}</div>
+        <div data-testid="sport">{sport}</div>
+        <button onClick={() => setBouldering("V")}>Set bouldering</button>
+        <button onClick={() => setSport("YDS")}>Set sport</button>
+        <button onClick={() => {
+          setBouldering(null)
+          setSport(null)
+        }}>
+          Clear
+        </button>
+      </>
+    )
   }
 
-  describe("setDefaultGradeSystems", () => {
-    const GradeSystems = () => {
-      const { defaultBoulderingGradeSystem, defaultSportGradeSystem } =
-        useContext(GradeContext)
-      return (
-        <>
-          <div data-testid="defaultBoulderingGradeSystem">
-            {defaultBoulderingGradeSystem}
-          </div>
-          <div data-testid="defaultSportGradeSystem">
-            {defaultSportGradeSystem}
-          </div>
-        </>
-      )
-    }
+  it("sets and persists the default systems independently", () => {
+    render(
+      <Provider>
+        <GradeSystems />
+      </Provider>
+    )
 
-    it("can set the default bouldering grade systems", () => {
-      render(
-        <LocalStorageGradeContext>
-          <SetDefaultGradeSystems defaultBoulderingGradeSystem="V" />
-          <GradeSystems />
-        </LocalStorageGradeContext>
-      )
-      expect(
-        screen.getByTestId("defaultBoulderingGradeSystem")
-      ).toHaveTextContent("V")
-    })
+    fireEvent.click(screen.getByText("Set bouldering"))
+    expect(screen.getByTestId("bouldering")).toHaveTextContent("V")
+    expect(screen.getByTestId("sport")).toBeEmptyDOMElement()
+    expect(localStorage.getItem("defaultBoulderingGradeSystem")).toBe("V")
 
-    it("can set the default sport grade systems", () => {
-      render(
-        <LocalStorageGradeContext>
-          <SetDefaultGradeSystems defaultSportGradeSystem="YDS" />
-          <GradeSystems />
-        </LocalStorageGradeContext>
-      )
-      expect(screen.getByTestId("defaultSportGradeSystem")).toHaveTextContent(
-        "YDS"
-      )
-    })
+    fireEvent.click(screen.getByText("Set sport"))
+    expect(screen.getByTestId("sport")).toHaveTextContent("YDS")
+    expect(localStorage.getItem("defaultSportGradeSystem")).toBe("YDS")
 
-    it("shares the selected systems across contexts", () => {
-      render(
-        <>
-          <LocalStorageGradeContext>
-            <SetDefaultGradeSystems
-              defaultBoulderingGradeSystem="V"
-              defaultSportGradeSystem="YDS"
-            />
-          </LocalStorageGradeContext>
-          <LocalStorageGradeContext>
-            <GradeSystems />
-          </LocalStorageGradeContext>
-        </>
-      )
-
-      expect(
-        screen.getByTestId("defaultBoulderingGradeSystem")
-      ).toHaveTextContent("V")
-      expect(screen.getByTestId("defaultSportGradeSystem")).toHaveTextContent(
-        "YDS"
-      )
-    })
+    fireEvent.click(screen.getByText("Clear"))
+    expect(screen.getByTestId("bouldering")).toBeEmptyDOMElement()
+    expect(screen.getByTestId("sport")).toBeEmptyDOMElement()
+    expect(localStorage.getItem("defaultBoulderingGradeSystem")).toBeNull()
+    expect(localStorage.getItem("defaultSportGradeSystem")).toBeNull()
   })
 
-  describe("getDefaultSystem", () => {
-    const DefaultSystem = ({ system }: { system: System }) => {
-      const { getDefaultSystem } = useContext(GradeContext)
-      return (
-        <div data-testid={`defaultSystem-${system}`}>
-          {getDefaultSystem(system)}
-        </div>
-      )
-    }
+  it("shares selected systems across components using the same store", () => {
+    const store = createStore()
+    render(
+      <Provider store={store}>
+        <GradeSystems />
+      </Provider>
+    )
+    render(
+      <Provider store={store}>
+        <GradeSystems />
+      </Provider>
+    )
 
-    it("returns the default system of the matching style", () => {
-      render(
-        <LocalStorageGradeContext>
-          <SetDefaultGradeSystems
-            defaultBoulderingGradeSystem="V"
-            defaultSportGradeSystem="YDS"
-          />
-          <DefaultSystem system="V" />
-          <DefaultSystem system="Fb_bloc" />
-          <DefaultSystem system="YDS" />
-          <DefaultSystem system="UIAA" />
-        </LocalStorageGradeContext>
-      )
+    fireEvent.click(screen.getAllByText("Set bouldering")[0])
+    fireEvent.click(screen.getAllByText("Set sport")[0])
 
-      expect(screen.getByTestId("defaultSystem-V")).toHaveTextContent("V")
-      expect(screen.getByTestId("defaultSystem-Fb_bloc")).toHaveTextContent("V")
-      expect(screen.getByTestId("defaultSystem-YDS")).toHaveTextContent("YDS")
-      expect(screen.getByTestId("defaultSystem-UIAA")).toHaveTextContent("YDS")
-    })
+    screen.getAllByTestId("bouldering").forEach(element =>
+      expect(element).toHaveTextContent("V")
+    )
+    screen.getAllByTestId("sport").forEach(element =>
+      expect(element).toHaveTextContent("YDS")
+    )
   })
 })

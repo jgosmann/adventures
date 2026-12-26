@@ -1,5 +1,5 @@
-import { IGatsbyImageData, Layout } from "gatsby-plugin-image"
-import { FileNode } from "gatsby-plugin-image/dist/src/components/hooks"
+import type { IGatsbyImageData, Layout } from "gatsby-plugin-image"
+import type { FileNode } from "gatsby-plugin-image/dist/src/components/hooks"
 
 export interface MockGatsbyImageArgs {
   url: string

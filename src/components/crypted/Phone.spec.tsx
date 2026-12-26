@@ -8,7 +8,7 @@ describe("CryptedPhone", () => {
 
     Object.assign(global.navigator, {
       clipboard: {
-        writeText: jest.fn(),
+        writeText: vi.fn(),
       },
     })
 

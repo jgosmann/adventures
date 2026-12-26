@@ -4,7 +4,7 @@ import WithRemoteGpxTrack from "./WithRemoteGpxTrack"
 
 describe("WithRemoteGpxTrack", () => {
   it("calls the render function with the parsed GPX track", async () => {
-    const renderFn = jest.fn(() => <div>Rendered.</div>)
+    const renderFn = vi.fn(() => <div>Rendered.</div>)
     render(<WithRemoteGpxTrack url="/track.gpx" render={renderFn} />)
     await waitFor(() => {
       expect(renderFn).toHaveBeenCalledWith({

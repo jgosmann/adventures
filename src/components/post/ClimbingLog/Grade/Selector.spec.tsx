@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/react"
 
 describe("Selector", () => {
   describe("when a different value is selected", () => {
-    const onSystemChange = jest.fn()
+    const onSystemChange = vi.fn()
 
     beforeEach(() => {
       onSystemChange.mockReset()
@@ -17,7 +17,6 @@ describe("Selector", () => {
           expanded
           xTranslation={0}
           selectedSystem={null}
-          id={0}
           onSystemChange={onSystemChange}
         />
       )
@@ -25,12 +24,12 @@ describe("Selector", () => {
     })
 
     it("calls onSystemChange", () => {
-      expect(onSystemChange).toBeCalledWith("UIAA")
+      expect(onSystemChange).toHaveBeenCalledWith("UIAA")
     })
   })
 
   describe("when the display original grades option is selected", () => {
-    const onSystemChange = jest.fn()
+    const onSystemChange = vi.fn()
 
     beforeEach(() => {
       onSystemChange.mockReset()
@@ -43,7 +42,6 @@ describe("Selector", () => {
           expanded
           xTranslation={0}
           selectedSystem={"UIAA"}
-          id={0}
           onSystemChange={onSystemChange}
         />
       )
@@ -51,7 +49,7 @@ describe("Selector", () => {
     })
 
     it("calls onSystemChange", () => {
-      expect(onSystemChange).toBeCalledWith(null)
+      expect(onSystemChange).toHaveBeenCalledWith(null)
     })
   })
 })

@@ -1,5 +1,13 @@
 # My "adventures" blog
 
+## Run unit tests
+
+With Node.js 20 or newer and dependencies installed:
+
+```bash
+pnpm test
+```
+
 ## Held-back dependency updates
 
 - `eslint < 9` because Gatsby is not compatible yet

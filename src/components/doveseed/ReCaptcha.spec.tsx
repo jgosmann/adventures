@@ -31,11 +31,11 @@ describe("ReCaptcha", () => {
 
     beforeEach(() => {
       const grecaptchaMock = {
-        render: jest.fn(() => widgetId),
-        reset: jest.fn(),
-        getResponse: jest.fn(),
-        execute: jest.fn(),
-        ready: jest.fn(),
+        render: vi.fn(() => widgetId),
+        reset: vi.fn(),
+        getResponse: vi.fn(),
+        execute: vi.fn(),
+        ready: vi.fn(),
       }
       global.grecaptcha = {
         ...grecaptchaMock,
