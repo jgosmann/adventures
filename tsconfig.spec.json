@@ -1,10 +1,13 @@
 {
   "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "vitest/globals", "vitest/jsdom", "@testing-library/jest-dom"]
+  },
   "exclude": ["e2e-test/**"],
   "include": [
-    "**/*.spec.ts",
-    "**/*.spec.tsx",
-    "jest-setup.ts",
-    "src/gatsby-types.d.ts"
+    "src/**/*.spec.ts",
+    "src/**/*.spec.tsx",
+    "test/setup.ts",
+    "test/pagefind.ts"
   ]
 }

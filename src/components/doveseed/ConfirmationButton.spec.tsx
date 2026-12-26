@@ -1,6 +1,5 @@
 import React from "react"
 import { act, render, screen, waitFor } from "@testing-library/react"
-import { mockLocation } from "../../../test/mockLocation"
 import {
   ConfirmationButtonController,
   ConfirmationButtonView,
@@ -8,18 +7,17 @@ import {
 import { ProcessingState } from "./ProcessingState"
 import userEvent from "@testing-library/user-event"
 import { doveseedApiUrl, validBearerToken } from "../../mocks/handlers"
-import { UserEvent } from "@testing-library/user-event/dist/types/setup/setup"
+import type { UserEvent } from "@testing-library/user-event"
 
 describe("ConfirmationButtonController", () => {
   const apiUrl = `${doveseedApiUrl}/confirm`
-  const originalLocation = window.location
-  const renderMock = jest.fn()
+  const renderMock = vi.fn()
 
   beforeEach(() => {
-    Reflect.deleteProperty(window, "location")
-    // @ts-expect-error requires `string & Location` type which is hard to mock
-    window.location = mockLocation(
-      `https://localhost/path?email=foo@example.com&token=${validBearerToken}`
+    window.history.replaceState(
+      null,
+      "",
+      `/path?email=foo@example.com&token=${validBearerToken}`
     )
 
     renderMock.mockReset().mockImplementation(() => null)
@@ -28,8 +26,7 @@ describe("ConfirmationButtonController", () => {
   })
 
   afterEach(() => {
-    // @ts-expect-error requires `string & Location` type, but stored type is Location
-    window.location = originalLocation
+    window.history.replaceState(null, "", "/")
   })
 
   it("the email address is extracted from the location", async () => {
@@ -67,7 +64,7 @@ describe("ConfirmationButtonController", () => {
       it("sets the state to 'Success'", async () => {
         await act(async () =>
           renderMock.mock.calls[0][0].onSubmit(
-            { preventDefault: jest.fn() },
+            { preventDefault: vi.fn() },
             "foo@example.com",
             validBearerToken
           )
@@ -86,7 +83,7 @@ describe("ConfirmationButtonController", () => {
       it("sets the state to 'Error'", async () => {
         await act(async () =>
           renderMock.mock.calls[0][0].onSubmit(
-            { preventDefault: jest.fn() },
+            { preventDefault: vi.fn() },
             "foo@example.com",
             "wrong-token"
           )
@@ -104,7 +101,7 @@ describe("ConfirmationButtonController", () => {
 })
 
 describe("ConfirmationButtonView", () => {
-  const onSubmit = jest.fn()
+  const onSubmit = vi.fn()
   let user: UserEvent
 
   beforeEach(() => {

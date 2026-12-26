@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import EmailSubmissionForm from "./EmailSubmissionForm"
 import { ProcessingState } from "./ProcessingState"
-import { UserEvent } from "@testing-library/user-event/dist/types/setup/setup"
+import type { UserEvent } from "@testing-library/user-event"
 
 describe("EmailSubmissionForm", () => {
   const submitLabel = "Submit"
@@ -70,7 +70,7 @@ describe("EmailSubmissionForm", () => {
   })
 
   describe("when the form is submitted", () => {
-    const onSubmit = jest.fn()
+    const onSubmit = vi.fn()
 
     beforeEach(() => {
       onSubmit

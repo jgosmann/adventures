@@ -1,5 +1,5 @@
 import { createGradeConverter } from "./gradeConverter"
-import { Grade } from "./types"
+import type { Grade } from "./types"
 
 describe("convertGrade", () => {
   const convertGrade = createGradeConverter([

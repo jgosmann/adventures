@@ -6,7 +6,7 @@ describe("CopyButton", () => {
   it("sets clipboard with getCopyText return value", () => {
     Object.assign(global.navigator, {
       clipboard: {
-        writeText: jest.fn(),
+        writeText: vi.fn(),
       },
     })
 

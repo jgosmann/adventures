@@ -1,27 +1,25 @@
 import React from "react"
 import { act, render, screen, waitFor } from "@testing-library/react"
-import { mockLocation } from "../../../test/mockLocation"
 import { ProcessingState } from "./ProcessingState"
 import {
-  RenderProps,
+  type RenderProps,
   SubscribeFormController,
   SubscribeFormView,
 } from "./SubscribeForm"
 import ReCaptcha from "./ReCaptcha"
 import userEvent from "@testing-library/user-event"
 import { doveseedApiUrl } from "../../mocks/handlers"
-import { UserEvent } from "@testing-library/user-event/dist/types/setup/setup"
+import type { UserEvent } from "@testing-library/user-event"
 
 describe("SubscribeFormController", () => {
   const apiUrl = `${doveseedApiUrl}/subscribe`
-  const originalLocation = window.location
-  const renderMock = jest.fn()
+  const renderMock = vi.fn()
 
   beforeEach(() => {
-    Reflect.deleteProperty(window, "location")
-    // @ts-expect-error requires `string & Location` type which is hard to mock
-    window.location = mockLocation(
-      "https://localhost/path?email=initial@example.com&token=some-opaque-token"
+    window.history.replaceState(
+      null,
+      "",
+      "/path?email=initial@example.com&token=some-opaque-token"
     )
 
     renderMock
@@ -39,8 +37,7 @@ describe("SubscribeFormController", () => {
   })
 
   afterEach(() => {
-    // @ts-expect-error requires `string & Location` type, but stored type is Location
-    window.location = originalLocation
+    window.history.replaceState(null, "", "/")
   })
 
   it("the email address is extracted from the location", () => {
@@ -64,13 +61,13 @@ describe("SubscribeFormController", () => {
   describe("when onSubmit is called", () => {
     beforeEach(() => {
       const grecaptchaMock = {
-        render: jest.fn(() => 123),
-        reset: jest.fn(),
-        getResponse: jest.fn(),
-        execute: jest.fn(() =>
+        render: vi.fn(() => 123),
+        reset: vi.fn(),
+        getResponse: vi.fn(),
+        execute: vi.fn(() =>
           renderMock.mock.calls[0][0].onCaptchaComplete("captcha")
         ),
-        ready: jest.fn(),
+        ready: vi.fn(),
       }
       global.grecaptcha = {
         ...grecaptchaMock,
@@ -82,7 +79,7 @@ describe("SubscribeFormController", () => {
       it("sets the state to 'Success'", async () => {
         await act(async () =>
           renderMock.mock.calls[0][0].onSubmit(
-            { preventDefault: jest.fn() },
+            { preventDefault: vi.fn() },
             "foo@example.com"
           )
         )
@@ -106,7 +103,7 @@ describe("SubscribeFormController", () => {
       it("sets the state to 'Error'", async () => {
         await act(async () =>
           renderMock.mock.calls[0][0].onSubmit(
-            { preventDefault: jest.fn() },
+            { preventDefault: vi.fn() },
             "failure@example.com"
           )
         )
@@ -130,7 +127,7 @@ describe("SubscribeFormController", () => {
       it("sets the state to 'Error'", async () => {
         await act(async () =>
           renderMock.mock.calls[0][0].onSubmit(
-            { preventDefault: jest.fn() },
+            { preventDefault: vi.fn() },
             "failure@example.com"
           )
         )
@@ -151,7 +148,7 @@ describe("SubscribeFormController", () => {
 })
 
 describe("ConfirmationButtonView", () => {
-  const onSubmit = jest.fn()
+  const onSubmit = vi.fn()
   let user: UserEvent
 
   beforeEach(() => {
