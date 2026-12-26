@@ -2,29 +2,20 @@ services:
   greenmail:
     image: greenmail/standalone:1.6.14
     ports:
-      - "3025:3025"
-      - "3143:3143"
-      - "3993:3993"
-      - "8080:8080"
+      - "127.0.0.1:3025:3025"
+      - "127.0.0.1:3143:3143"
+      - "127.0.0.1:3993:3993"
+      - "127.0.0.1:8080:8080"
 
   doveseed:
     image: jgosmann/doveseed:2.0.0
     working_dir: /home/doveseed
     command: doveseed_dev:app
     ports:
-      - "5000:5000"
+      - "127.0.0.1:6001:5000"
     volumes:
       - ./test/doveseed_dev.py:/home/doveseed/doveseed_dev.py
       - ./test/doveseed.config.json:/config.json
       - ./test/doveseed-template:/home/doveseed/adventures-doveseed-template
     environment:
       - DOVESEED_CONFIG=/config.json
-
-  search-lite:
-    image: jgosmann/search-lite:latest
-    ports:
-      - "4000:4000"
-    volumes:
-      - ./public/search.json:/opt/search-lite/search.json
-      - ./test/search-lite.config.json:/opt/search-lite/config.json
-      - ./search-lite.schema.graphql:/opt/search-lite/schema.graphql
