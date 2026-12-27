@@ -1,12 +1,5 @@
-import React from "react"
-import { initialize, mswDecorator } from "msw-storybook-addon"
-import { handlers } from "../src/mocks/handlers"
-
-initialize()
-
-export const decorators = [
-  mswDecorator,
-]
+import "../src/global.css"
+import "../src/styles.css"
 
 export const parameters = {
   controls: {
@@ -14,8 +7,5 @@ export const parameters = {
       color: /(background|color)$/i,
       date: /Date$/,
     },
-  },
-  msw: {
-    handlers,
   },
 }

@@ -8,6 +8,7 @@
 access-tokens.json
 assets/meta.html
 build-storybook.log
+storybook-static/
 dist/
 favicons
 layouts/partials/script.*.js.html

@@ -1,6 +1,7 @@
 import React from "react"
-import { StoryFn } from "@storybook/react"
-import MapComponent, { MapProps } from "./Map"
+import type { StoryFn } from "@storybook/react"
+import MapComponent from "./Map"
+import type { MapProps } from "./Map"
 
 export default {
   title: "Leaflet/Map",

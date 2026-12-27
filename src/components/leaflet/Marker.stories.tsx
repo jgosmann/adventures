@@ -1,5 +1,5 @@
 import React from "react"
-import { StoryFn } from "@storybook/react"
+import type { StoryFn } from "@storybook/react"
 import Map from "./Map"
 import MarkerComponent from "./Marker"
 
@@ -14,17 +14,6 @@ export default {
     ),
   ],
   parameters: {
-    staticQuery: {
-      icon: {
-        publicURL: "marker-icon.png",
-      },
-      iconRetina: {
-        publicURL: "marker-icon-2x.png",
-      },
-      shadow: {
-        publicURL: "marker-shadow.png",
-      },
-    },
     chromatic: { diffThreshold: 0.7 },
   },
 }

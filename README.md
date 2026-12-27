@@ -8,6 +8,12 @@ With Node.js 20 or newer and dependencies installed:
 pnpm test
 ```
 
+## Run Storybook
+
+```bash
+pnpm storybook
+```
+
 ## Held-back dependency updates
 
 - `React < 19` because Nivo is not compatible yet
