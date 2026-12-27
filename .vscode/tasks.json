@@ -6,7 +6,7 @@
       "script": "serve",
       "problemMatcher": [],
       "label": "npm: serve",
-      "detail": "gatsby serve"
+      "detail": "astro serve"
     },
     {
       "type": "npm",
@@ -14,7 +14,7 @@
       "group": "build",
       "problemMatcher": [],
       "label": "npm: build",
-      "detail": "gatsby build"
+      "detail": "astro build"
     },
     {
       "type": "npm",

@@ -7,7 +7,6 @@ module.exports = {
     "@storybook/addon-links",
     "@storybook/addon-essentials",
     "@storybook/addon-interactions",
-    "storybook-addon-gatsby",
     {
       name: "@storybook/preset-scss",
       options: {
@@ -57,8 +56,6 @@ module.exports = {
     config.resolve.alias["emotion-theming"] = toPath(
       "node_modules/@emotion/react"
     )
-    config.resolve.alias["gatsby-original"] = require.resolve("gatsby")
-    config.resolve.alias["gatsby"] = require.resolve("./mocks/gatsby.mjs")
     return config
   },
 

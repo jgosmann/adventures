@@ -56,16 +56,7 @@ module.exports = {
     {
       files: [
         ".eslintrc.js",
-        "gatsby-browser.js",
-        "gatsby-config.js",
-        "gatsby-node.js",
-        "graphql.config.js",
-        "jest.config.js",
-        "jest-preprocess.js",
-        "jsdom-extended.js",
-        "loadershim.js",
         ".storybook/main.js",
-        ".storybook/mocks/*.js",
       ],
       env: {
         browser: false,

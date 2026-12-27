@@ -1,8 +1,4 @@
 import { http } from "msw"
-import {
-  mockGatsbyImage,
-  mockImageFileNode,
-} from "../../test/gatsby-image-fixture"
 
 export const doveseedApiUrl = "http://doveseed.api"
 export const searchApiUrl = "http://search.api"
@@ -78,14 +74,7 @@ export const handlers = [
                 pagePath: `/${page}`,
                 childMdx: {
                   id: page,
-                  background: mockImageFileNode(
-                    mockGatsbyImage({
-                      url: "background.png",
-                      width: 300,
-                      height: 250,
-                      layout: "fixed",
-                    })
-                  ),
+                  background: null,
                   frontmatter: {
                     title: `Title ${page}`,
                     date: "2022-08-21 13:37",
