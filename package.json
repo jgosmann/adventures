@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
+    "e2e-test": "playwright test",
     "deploy": "netlify deploy --prod -d dist/"
   },
   "dependencies": {
@@ -39,6 +40,7 @@
     "netlify-cli": "^26.0.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@rollup/plugin-dsv": "^3.0.5",
     "@rollup/plugin-yaml": "^4.1.2",
     "@testing-library/dom": "^10.4.2",
@@ -46,6 +48,7 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.1",
     "@types/grecaptcha": "^3.0.9",
+    "@types/imap": "^0.8.43",
     "@types/leaflet": "^1.9.21",
     "@types/mdast": "^4.0.4",
     "@types/node": "^22.20.8",
@@ -53,6 +56,7 @@
     "@types/react-dom": "^18.2.0",
     "@types/react-leaflet-markercluster": "^4.2.1",
     "axios": "^1.13.5",
+    "imap": "^0.8.19",
     "jsdom": "^26.1.0",
     "mdast-util-from-markdown": "^2.0.2",
     "mdast-util-mdx": "^3.0.0",

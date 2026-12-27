@@ -18,20 +18,14 @@ pnpm test
 
 ## Run E2E tests
 
-Start Gatsby in development mode in separate terminal.
+The tests require the blog's git-annex image assets, Docker Compose, and an
+`access-tokens.json` file. For local testing without Mapbox geocoding, create
+the file with `{"mapbox": ""}` if it does not already exist. Playwright starts
+Astro on port 8000; ports 6001 and 3143 are used by the subscription services.
 
 ```bash
-npx gatsby develop
-```
-
-Prepare test environment.
-
-```
-docker compose up -d
-```
-
-Run E2E tests.
-
-```bash
-yarn e2e-test
+pnpm install
+pnpm exec playwright install --with-deps chromium
+docker compose up --wait
+pnpm e2e-test
 ```
