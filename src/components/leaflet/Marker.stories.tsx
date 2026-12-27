@@ -8,7 +8,7 @@ export default {
   component: MarkerComponent,
   decorators: [
     (Story: StoryFn) => (
-      <Map css={{ height: 400 }} center={munich} zoom={12}>
+      <Map style={{ height: 400 }} center={munich} zoom={12}>
         <Story />
       </Map>
     ),

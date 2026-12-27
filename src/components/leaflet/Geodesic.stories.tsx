@@ -8,7 +8,7 @@ export default {
   component: GeodesicComponent,
   decorators: [
     (Story: StoryFn) => (
-      <Map css={{ height: 400 }} center={[50, -30]} zoom={4}>
+      <Map style={{ height: 400 }} center={[50, -30]} zoom={4}>
         <Story />
       </Map>
     ),
