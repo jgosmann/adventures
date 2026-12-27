@@ -3,6 +3,7 @@ import dsv from "@rollup/plugin-dsv"
 export default {
   stories: ["../src/components/**/*.stories.@(js|jsx|ts|tsx)"],
   addons: [
+    "@chromatic-com/storybook",
     "@storybook/addon-essentials",
     "@storybook/addon-interactions",
   ],
