@@ -155,7 +155,7 @@ describe("ConfirmationButtonView", () => {
     user = userEvent.setup()
     onSubmit
       .mockReset()
-      .mockImplementation((ev: React.FormEvent<HTMLFormElement>) =>
+      .mockImplementation((ev: React.SubmitEvent<HTMLFormElement>) =>
         ev.preventDefault()
       )
 

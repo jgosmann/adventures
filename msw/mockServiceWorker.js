@@ -374,7 +374,7 @@ async function handleRequest(event) {
  * that registered the worker. It's with the latter the worker should
  * communicate with during the response resolving phase.
  * @param {FetchEvent} event
- * @returns {Promise<Client | undefined>}
+ * @returns {Promise<Window | ServiceWorker | undefined>}
  */
 async function resolveMainClient(event) {
   // Navigations without a client (e.g. opening a link in a new tab, loading
