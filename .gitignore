@@ -1,4 +1,5 @@
 .astro/
+.idea/
 .bin
 .cache*
 .DS_Store
