@@ -2,8 +2,11 @@ import rss from "@astrojs/rss"
 import { getCollection } from "astro:content"
 import { excerpt } from "../mdast"
 import { getImage } from "astro:assets"
+import type { APIContext } from "astro"
 
-export async function GET(context) {
+export async function GET(context: APIContext) {
+  if (!context.site) throw new Error("Site URL is required for the RSS feed")
+  const site = context.site
   const posts = (await getCollection("posts")).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime()
   )
@@ -11,7 +14,7 @@ export async function GET(context) {
     title: "Jan's outdoor adventures",
     description:
       "Jan's blog about adventures experienced outdoors and while travelling.",
-    site: context.site,
+    site,
     items: await Promise.all(
       posts.map(async post => {
         return {
@@ -22,7 +25,7 @@ export async function GET(context) {
           categories: post.data.categories,
           customData: `<og:image>${new URL(
             (await getImage({ src: post.data.background, width: 800 })).src,
-            context.site
+            site
           )}</og:image>`,
         }
       })

@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.3.0",
+  "packageManager": "pnpm@10.34.10",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -11,6 +12,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test": "vitest run",
+    "type-check": "astro check",
+    "lint": "eslint .",
     "e2e-test": "playwright test",
     "deploy": "netlify deploy --prod -d dist/"
   },
@@ -44,6 +47,8 @@
     "netlify-cli": "^26.0.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
     "@rollup/plugin-dsv": "^3.0.5",
     "@rollup/plugin-yaml": "^4.1.2",
@@ -67,6 +72,8 @@
     "@types/react-leaflet-markercluster": "^4.2.1",
     "axios": "^1.13.5",
     "chromatic": "^11.0.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "imap": "^0.8.19",
     "jsdom": "^26.1.0",
     "mdast-util-from-markdown": "^2.0.2",
@@ -76,6 +83,8 @@
     "reading-time": "^1.5.0",
     "sass": "^1.97.3",
     "storybook": "^8.6.20",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^4.1.12"
   }
 }

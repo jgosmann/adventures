@@ -29,7 +29,7 @@ export default async (email: string): Promise<string | undefined> => {
       fetch.once("message", msg => {
         msg.once("body", stream => {
           let content = ""
-          stream.on("data", chunk => {
+          stream.on("data", (chunk: Buffer) => {
             content += chunk.toString("utf-8")
           })
           stream.once("error", reject)

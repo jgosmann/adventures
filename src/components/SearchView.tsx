@@ -12,11 +12,13 @@ const search = await pagefind.search(searchQuery, {
     date: "desc",
   },
 })
-const results = await Promise.all(search.results.map(r => r.data()))
+const results = await Promise.all(
+  search.results.map((r: { data: () => Promise<{ meta: { id: string } }> }) =>
+    r.data()
+  )
+)
 
-export interface SearchViewProps {}
-
-export const SearchView = ({}: SearchViewProps) => {
+export const SearchView = () => {
   return (
     <ol className="post-preview-list">
       {results.map(result => (

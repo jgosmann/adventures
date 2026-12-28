@@ -1,9 +1,9 @@
-import type { Node } from "@types/mdast"
+import type { Root, RootContent } from "mdast"
 import { fromMarkdown } from "mdast-util-from-markdown"
 import { mdxFromMarkdown } from "mdast-util-mdx"
 import { mdxjs } from "micromark-extension-mdxjs"
 
-export function* mdastToWords(node: Node): Generator<string> {
+export function* mdastToWords(node: Root | RootContent): Generator<string> {
   switch (node.type) {
     case "root":
     case "paragraph":
@@ -14,11 +14,13 @@ export function* mdastToWords(node: Node): Generator<string> {
       for (const childGen of node.children.flatMap(mdastToWords)) {
         yield* childGen
       }
+      return
 
     case "text":
       if (node.value) {
         yield* node.value.replaceAll("\n", " ").split(/\s+/)
       }
+      return
 
     case "mdxJsxFlowElement":
     case "mdxJsxTextElement":
@@ -30,7 +32,7 @@ export function* mdastToWords(node: Node): Generator<string> {
   }
 }
 
-export function fromMdx(raw: string): Node {
+export function fromMdx(raw: string): Root {
   return fromMarkdown(raw, {
     extensions: [mdxjs()],
     mdastExtensions: [mdxFromMarkdown()],
