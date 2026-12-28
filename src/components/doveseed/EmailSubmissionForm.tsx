@@ -8,7 +8,7 @@ import VCollapsible from "./VCollapsible"
 export interface EmailSubmissionFormProps {
   children?: React.ReactNode
   fixedValue?: boolean
-  onSubmit?: (ev: React.FormEvent<HTMLFormElement>, email: string) => void
+  onSubmit?: (ev: React.SubmitEvent<HTMLFormElement>, email: string) => void
   state: ProcessingState
   submitLabel: string
   email?: string

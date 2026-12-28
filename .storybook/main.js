@@ -4,8 +4,7 @@ export default {
   stories: ["../src/components/**/*.stories.@(js|jsx|ts|tsx)"],
   addons: [
     "@chromatic-com/storybook",
-    "@storybook/addon-essentials",
-    "@storybook/addon-interactions",
+    "@storybook/addon-docs",
   ],
   framework: {
     name: "@storybook/react-vite",

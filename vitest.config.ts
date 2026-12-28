@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url"
 
 export default defineConfig({
   plugins: [dsv()],
-  esbuild: { jsx: "automatic" },
   resolve: {
     alias: {
       "/pagefind/pagefind.js": fileURLToPath(

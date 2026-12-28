@@ -75,7 +75,7 @@ describe("EmailSubmissionForm", () => {
     beforeEach(() => {
       onSubmit
         .mockReset()
-        .mockImplementation((ev: React.FormEvent<HTMLFormElement>) =>
+        .mockImplementation((ev: React.SubmitEvent<HTMLFormElement>) =>
           ev.preventDefault()
         )
 

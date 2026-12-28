@@ -1,7 +1,8 @@
 import Map from "./Map"
 import Marker from "./Marker"
-import MarkerClusterGroup from "@changey/react-leaflet-markercluster"
-import "@changey/react-leaflet-markercluster/dist/styles.min.css"
+import MarkerClusterGroup from "react-leaflet-cluster"
+import "react-leaflet-cluster/dist/assets/MarkerCluster.css"
+import "react-leaflet-cluster/dist/assets/MarkerCluster.Default.css"
 import { Popup } from "react-leaflet"
 import LazyPostPreview from "../LazyPostPreview"
 

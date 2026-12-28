@@ -1,6 +1,6 @@
 import { ConfirmationButtonView } from "./ConfirmationButton"
 import { ProcessingState } from "./ProcessingState"
-import { expect, within } from "@storybook/test"
+import { expect, within } from "storybook/test"
 
 export default {
   title: "Doveseed/Confirmation Button",

@@ -4,7 +4,7 @@ import EmailSubmissionForm from "./EmailSubmissionForm"
 import { ProcessingState } from "./ProcessingState"
 
 export type OnSubmitHandler = (
-  ev: React.FormEvent<HTMLFormElement>,
+  ev: React.SubmitEvent<HTMLFormElement>,
   email: string,
   token: string
 ) => void
@@ -26,7 +26,7 @@ export const ConfirmationButtonView = ({
 }: ConfirmationButtonViewProps) => {
   const tokenRef = useRef<HTMLInputElement>(null)
   const onSubmitWithToken = useCallback(
-    (ev: React.FormEvent<HTMLFormElement>, email: string) =>
+    (ev: React.SubmitEvent<HTMLFormElement>, email: string) =>
       onSubmit && onSubmit(ev, email, tokenRef.current?.value ?? ""),
     [onSubmit, email]
   )
@@ -52,7 +52,7 @@ export type RenderFunctionProps = {
 }
 
 export interface ConfirmationButtonControllerProps {
-  render: (props: RenderFunctionProps) => JSX.Element | null
+  render: (props: RenderFunctionProps) => React.JSX.Element | null
   url: string
 }
 
@@ -67,7 +67,7 @@ export const ConfirmationButtonController = ({
   }, [])
 
   const onSubmit = useCallback(
-    async (e: React.FormEvent<HTMLFormElement>, email: string, token: string) => {
+    async (e: React.SubmitEvent<HTMLFormElement>, email: string, token: string) => {
       e.preventDefault()
       setState(ProcessingState.RequestOngoing)
 

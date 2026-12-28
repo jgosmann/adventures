@@ -9,7 +9,7 @@ const spin = keyframes`
 const Spinner = ({ ...props }) => (
   <FontAwesomeIcon
     icon={faCircleNotch}
-    title="Loading"
+    aria-label="Loading"
     css={{
       animation: `${spin} 1s linear infinite`,
     }}

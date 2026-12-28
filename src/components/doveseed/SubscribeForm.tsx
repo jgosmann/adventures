@@ -1,11 +1,11 @@
-import React, { type FormEvent, useRef, useState } from "react"
+import React, { type SubmitEvent, useRef, useState } from "react"
 
 import EmailSubmissionForm from "./EmailSubmissionForm"
 import { ProcessingState } from "./ProcessingState"
 import ReCaptcha from "./ReCaptcha"
 
 export interface SubscribeFormViewProps {
-  onSubmit: (ev: FormEvent, emailValue: string) => void
+  onSubmit: (ev: SubmitEvent<HTMLFormElement>, emailValue: string) => void
   submitLabel: string
   email?: string
   state: ProcessingState
@@ -47,7 +47,7 @@ export const SubscribeFormView = React.forwardRef<
 })
 
 export type RenderProps = {
-  onSubmit: (ev: FormEvent, emailValue: string) => void
+  onSubmit: (ev: SubmitEvent<HTMLFormElement>, emailValue: string) => void
   email?: string
   state: ProcessingState
   onCaptchaComplete: (captcha: string) => void
@@ -56,7 +56,7 @@ export type RenderProps = {
 }
 
 export interface SubscribeFormControllerProps {
-  render: (props: RenderProps) => null | JSX.Element
+  render: (props: RenderProps) => null | React.JSX.Element
   url: string
 }
 
@@ -69,7 +69,7 @@ export const SubscribeFormController = ({
   const email = useRef<string | null>(null)
   const recaptchaRef = useRef<ReCaptcha | null>(null)
 
-  const onSubmit = (ev: FormEvent, emailValue: string) => {
+  const onSubmit = (ev: SubmitEvent<HTMLFormElement>, emailValue: string) => {
     ev.preventDefault()
 
     email.current = emailValue

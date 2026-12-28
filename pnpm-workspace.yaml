@@ -5,3 +5,9 @@ allowBuilds:
   netlify-cli: false
   sharp: true
   unix-dgram: false
+minimumReleaseAgeExclude:
+  - "@storybook/addon-docs@11.1.1"
+  - "@storybook/builder-vite@11.1.1"
+  - "@storybook/react-vite@11.1.1"
+  - "@storybook/react@11.1.1"
+  - storybook@11.1.1
