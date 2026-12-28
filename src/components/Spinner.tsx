@@ -1,7 +1,6 @@
 import { keyframes } from "@emotion/react"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faCircleNotch } from "@fortawesome/free-solid-svg-icons"
-import React from "react"
 
 const spin = keyframes`
   100% { transform: rotate(360deg); }

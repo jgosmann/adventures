@@ -1,4 +1,3 @@
-import React from "react"
 import GpxTrackComponent from "./GpxTrack"
 
 export default {

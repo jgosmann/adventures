@@ -1,4 +1,4 @@
-import { defineCollection, getCollection, type DataEntry } from "astro:content"
+import { defineCollection, type DataEntry } from "astro:content"
 import { glob, type Loader, type LoaderContext } from "astro/loaders"
 import { z } from "astro/zod"
 import { plaintext } from "./mdast"

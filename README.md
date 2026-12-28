@@ -2,11 +2,13 @@
 
 ## Run unit tests
 
-With Node.js 20 or newer and dependencies installed:
+With Node.js 22 or newer and dependencies installed:
 
 ```bash
 pnpm test
 ```
+
+Run the same static checks as CI with `pnpm lint` and `pnpm type-check`.
 
 ## Run Storybook
 

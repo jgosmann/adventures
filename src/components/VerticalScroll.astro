@@ -59,7 +59,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
         window.requestAnimationFrame(scroll)
       }
 
-      const startScroll = (btnElement: HTMLElement, direction: number) => {
+      const startScroll = (direction: number) => {
         scrollDirection = direction
         window.requestAnimationFrame(scroll)
       }
@@ -78,7 +78,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
       ] as const) {
         for (const startEvent of ["mousedown", "touchstart"]) {
           scrollBtn.addEventListener(startEvent, () =>
-            startScroll(scrollBtn, direction)
+            startScroll(direction)
           )
         }
         for (const stopEvent of ["mouseup", "touchend", "mouseleave"]) {

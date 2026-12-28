@@ -163,7 +163,7 @@ const Grade = ({ system, value }: GradeProps) => {
       <Selector
         convertedGrades={convertedGrades}
         expanded={state.expanded}
-        xTranslation={state.xTranslation}
+        xTranslation={0}
         selectedSystem={state.selectedSystem}
         onSystemChange={selectedSystem =>
           setState(current => ({ ...current, selectedSystem }))

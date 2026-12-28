@@ -20,7 +20,9 @@ export async function reverseGeocode({
     return ""
   }
   try {
-    const response = await axios.get(
+    const response = await axios.get<{
+      features: Array<Record<string, string>>
+    }>(
       `https://api.mapbox.com/geocoding/v5/mapbox.places/${long},${lat}.json`,
       {
         params: {

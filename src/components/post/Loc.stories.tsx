@@ -1,4 +1,3 @@
-import React from "react"
 import LocComponent from "./Loc"
 
 export default {

@@ -2,6 +2,7 @@ import { getCollection } from "astro:content"
 import * as pagefind from "pagefind"
 import { plaintext } from "../../mdast"
 import { reverseGeocode } from "../../geocode"
+import type { APIContext } from "astro"
 
 class Semaphore {
   max: number
@@ -75,8 +76,11 @@ export async function getStaticPaths() {
   }))
 }
 
-export function GET({ params, props, request }) {
-  const response = new Response(props.content)
+export function GET({
+  params,
+  props,
+}: APIContext<{ content: Uint8Array }, { id: string }>) {
+  const response = new Response(new Uint8Array(props.content))
   if (params.id.endsWith(".js")) {
     response.headers.set("Content-Type", "text/javascript")
   }

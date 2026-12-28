@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content"
 import LabelLine from "./LabelLine.astro"
-import NavLink, { Props as NavLinkProps } from "./NavLink.astro"
+import NavLink, { type Props as NavLinkProps } from "./NavLink.astro"
 import Option from "./Option.astro"
 
 interface Props extends Pick<NavLinkProps, "markerSide"> {

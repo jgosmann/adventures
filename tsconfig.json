@@ -4,6 +4,7 @@
   "exclude": ["dist"],
   "compilerOptions": {
     "jsxImportSource": "react",
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "types": ["node", "vitest/globals", "vitest/jsdom", "@testing-library/jest-dom", "@emotion/react/types/css-prop"]
   }
 }

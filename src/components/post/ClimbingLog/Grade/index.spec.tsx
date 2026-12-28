@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import { Provider } from "jotai"
-import React, { useEffect } from "react"
+import { useEffect } from "react"
 import Grade from "."
 import { useSportGradeSystem } from "./GradeContext"
 
