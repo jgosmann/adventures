@@ -16,6 +16,10 @@ export default defineConfig({
   vite: {
     assetsInclude: ["**/*.gpx", "**/*.m4v"],
     plugins: [dsv(), yaml()],
+    optimizeDeps: {
+      // Astro scans all component files; test-only imports may be Node-only.
+      entries: ["!**/*.{spec,test,stories}.{js,jsx,ts,tsx}"],
+    },
     server: {
       fs: {
         deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/!(annex)"],

@@ -1,7 +1,8 @@
 import React from "react"
-import { StoryFn } from "@storybook/react"
+import type { StoryFn } from "@storybook/react"
 
-import AnimatedButtonComponent, { AnimatedButtonProps } from "./AnimatedButton"
+import AnimatedButtonComponent from "./AnimatedButton"
+import type { AnimatedButtonProps } from "./AnimatedButton"
 
 export default {
   title: "Controls/Animated Button",

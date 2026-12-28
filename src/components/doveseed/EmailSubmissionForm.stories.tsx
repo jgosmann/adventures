@@ -1,8 +1,7 @@
 import React from "react"
-import { StoryFn } from "@storybook/react"
-import EmailSubmissionForm, {
-  EmailSubmissionFormProps,
-} from "./EmailSubmissionForm"
+import type { StoryFn } from "@storybook/react"
+import EmailSubmissionForm from "./EmailSubmissionForm"
+import type { EmailSubmissionFormProps } from "./EmailSubmissionForm"
 import { ProcessingState } from "./ProcessingState"
 
 export default {

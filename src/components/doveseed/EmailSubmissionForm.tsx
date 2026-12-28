@@ -46,8 +46,9 @@ function EmailSubmissionForm({
         type="submit"
         disabled={disabled}
         tabIndex={fixedValue ? 0 : -1}
-        className="shaded-button shaded-button-primary"
-        style={state === "success" ? { background: "#33a11d !important" } : {}}
+        className={`shaded-button shaded-button-primary${
+          state === ProcessingState.Success ? " success" : ""
+        }`}
       >
         <VCollapsible collapsed={state === "initial"}>
           <ProcessingStateIcon state={state} />

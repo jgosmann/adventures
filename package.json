@@ -8,6 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
     "test": "vitest run",
     "e2e-test": "playwright test",
     "deploy": "netlify deploy --prod -d dist/"
@@ -17,6 +19,8 @@
     "@astrojs/react": "^4.4.2",
     "@astrojs/rss": "^4.0.15",
     "@changey/react-leaflet-markercluster": "4.0.0-rc1",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
     "@fortawesome/fontawesome-svg-core": "^7.1.0",
     "@fortawesome/free-regular-svg-icons": "^7.1.0",
     "@fortawesome/free-solid-svg-icons": "^7.1.0",
@@ -43,6 +47,12 @@
     "@playwright/test": "^1.66.1",
     "@rollup/plugin-dsv": "^3.0.5",
     "@rollup/plugin-yaml": "^4.1.2",
+    "@storybook/addon-essentials": "8.6.20",
+    "@storybook/addon-interactions": "8.6.20",
+    "@chromatic-com/storybook": "^3.2.2",
+    "@storybook/react": "8.6.20",
+    "@storybook/react-vite": "8.6.20",
+    "@storybook/test": "8.6.20",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "^16.3.3",
@@ -56,6 +66,7 @@
     "@types/react-dom": "^18.2.0",
     "@types/react-leaflet-markercluster": "^4.2.1",
     "axios": "^1.13.5",
+    "chromatic": "^11.0.0",
     "imap": "^0.8.19",
     "jsdom": "^26.1.0",
     "mdast-util-from-markdown": "^2.0.2",
@@ -64,6 +75,7 @@
     "msw": "^2.15.0",
     "reading-time": "^1.5.0",
     "sass": "^1.97.3",
+    "storybook": "^8.6.20",
     "vitest": "^4.1.12"
   }
 }

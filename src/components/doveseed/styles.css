@@ -41,6 +41,10 @@ form.email-submission-form button[type="submit"] {
   outline: none;
 }
 
+form.email-submission-form button[type="submit"].success {
+  background: #33a11d;
+}
+
 .vcollapsible {
   display: inline-block;
   transition: 0.2s ease-out;

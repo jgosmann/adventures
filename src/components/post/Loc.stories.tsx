@@ -5,17 +5,6 @@ export default {
   title: "Post/Location",
   component: LocComponent,
   parameters: {
-    staticQuery: {
-      icon: {
-        publicURL: "marker-icon.png",
-      },
-      iconRetina: {
-        publicURL: "marker-icon-2x.png",
-      },
-      shadow: {
-        publicURL: "marker-shadow.png",
-      },
-    },
     chromatic: { diffThreshold: 0.7 },
   },
 }
