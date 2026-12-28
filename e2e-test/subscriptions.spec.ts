@@ -24,7 +24,7 @@ test("the subscription process", async ({ page }) => {
     let captchaSuccessCallback: CaptchaCallback
     ;(window as unknown as Record<string, object>).grecaptcha = {
       execute: () => captchaSuccessCallback("dummyCaptcha"),
-      render: (elem: unknown, parameters: { callback: CaptchaCallback }) => {
+      render: (_elem: unknown, parameters: { callback: CaptchaCallback }) => {
         if (parameters) {
           captchaSuccessCallback = parameters.callback
         }

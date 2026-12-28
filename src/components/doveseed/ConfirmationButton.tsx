@@ -67,24 +67,21 @@ export const ConfirmationButtonController = ({
   }, [])
 
   const onSubmit = useCallback(
-    (e: React.FormEvent<HTMLFormElement>, email: string, token: string) => {
+    async (e: React.FormEvent<HTMLFormElement>, email: string, token: string) => {
       e.preventDefault()
       setState(ProcessingState.RequestOngoing)
 
-      return fetch(url.replace(/\/$/, "") + "/" + email, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      })
-        .then(response => {
-          setState(
-            response.ok ? ProcessingState.Success : ProcessingState.Error
-          )
+      try {
+        const response = await fetch(url.replace(/\/$/, "") + "/" + email, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         })
-        .catch(() => {
-          setState(ProcessingState.Error)
-        })
+        setState(response.ok ? ProcessingState.Success : ProcessingState.Error)
+      } catch {
+        setState(ProcessingState.Error)
+      }
     },
     [url]
   )

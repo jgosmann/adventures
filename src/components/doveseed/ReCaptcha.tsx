@@ -1,5 +1,5 @@
 /// <reference types="grecaptcha" />
-import React, { Component, createRef } from "react"
+import { Component, createRef } from "react"
 
 let recaptchaLoaded = false
 const recaptchaInstances: ReCaptcha[] = []

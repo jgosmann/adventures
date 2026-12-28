@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import { createStore, Provider } from "jotai"
-import React from "react"
 import {
   useBoulderingGradeSystem,
   useSportGradeSystem,

@@ -1,4 +1,3 @@
-import React from "react"
 import type { StoryFn } from "@storybook/react"
 import EmailSubmissionForm from "./EmailSubmissionForm"
 import type { EmailSubmissionFormProps } from "./EmailSubmissionForm"

@@ -1,4 +1,3 @@
-import React from "react"
 import Selector from "./Selector"
 import { render, screen } from "@testing-library/react"
 

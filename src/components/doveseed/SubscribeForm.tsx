@@ -77,20 +77,19 @@ export const SubscribeFormController = ({
     recaptchaRef.current?.execute()
   }
 
-  const onCaptchaComplete = (captcha: string) => {
-    return fetch(url.replace(/\/$/, "") + "/" + email.current, {
-      method: "POST",
-      body: JSON.stringify({ captcha }),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    })
-      .then(response => {
-        setState(response.ok ? ProcessingState.Success : ProcessingState.Error)
+  const onCaptchaComplete = async (captcha: string) => {
+    try {
+      const response = await fetch(url.replace(/\/$/, "") + "/" + email.current, {
+        method: "POST",
+        body: JSON.stringify({ captcha }),
+        headers: {
+          "Content-Type": "application/json",
+        },
       })
-      .catch(() => {
-        setState(ProcessingState.Error)
-      })
+      setState(response.ok ? ProcessingState.Success : ProcessingState.Error)
+    } catch {
+      setState(ProcessingState.Error)
+    }
   }
 
   const onError = () => {

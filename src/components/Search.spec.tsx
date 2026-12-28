@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react"
 import { http, HttpResponse } from "msw"
-import React from "react"
 import { server } from "../mocks/server"
 import * as pagefind from "../../test/pagefind"
 

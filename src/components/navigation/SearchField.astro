@@ -10,7 +10,7 @@ export interface Props extends HTMLAttributes<"a"> {
   markerSide?: "bottom" | "left"
 }
 
-const { markerSide, class: cssClass, ...props } = Astro.props
+const { markerSide } = Astro.props
 const markerClass = `marker-${markerSide ?? "bottom"}`
 const isActive = Astro.url.pathname.replace(/\/$/, "") === "/search"
 ---
