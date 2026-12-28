@@ -52,7 +52,7 @@ export type RenderFunctionProps = {
 }
 
 export interface ConfirmationButtonControllerProps {
-  render: (props: RenderFunctionProps) => JSX.Element | null
+  render: (props: RenderFunctionProps) => React.JSX.Element | null
   url: string
 }
 

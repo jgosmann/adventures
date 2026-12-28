@@ -1,4 +1,4 @@
-import type { StoryFn } from "@storybook/react"
+import type { Decorator } from "@storybook/react"
 import Map from "./Map"
 import GeodesicComponent from "./Geodesic"
 
@@ -6,11 +6,11 @@ export default {
   title: "Leaflet/Geodesic",
   component: GeodesicComponent,
   decorators: [
-    (Story: StoryFn) => (
+    ((Story) => (
       <Map style={{ height: 400 }} center={[50, -30]} zoom={4}>
         <Story />
       </Map>
-    ),
+    )) satisfies Decorator,
   ],
   parameters: {
     chromatic: { diffThreshold: 0.7 },

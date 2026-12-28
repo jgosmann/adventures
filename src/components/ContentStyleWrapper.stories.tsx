@@ -1,4 +1,4 @@
-import { expect } from "@storybook/test"
+import { expect } from "storybook/test"
 import ContentStyleWrapperComponent from "./ContentStyleWrapper"
 
 export default {

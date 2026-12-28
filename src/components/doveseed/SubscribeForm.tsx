@@ -56,7 +56,7 @@ export type RenderProps = {
 }
 
 export interface SubscribeFormControllerProps {
-  render: (props: RenderProps) => null | JSX.Element
+  render: (props: RenderProps) => null | React.JSX.Element
   url: string
 }
 

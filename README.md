@@ -2,7 +2,7 @@
 
 ## Run unit tests
 
-With Node.js 22 or newer and dependencies installed:
+With Node.js 22.23.4+, 24.15.0+, or 26+ and dependencies installed:
 
 ```bash
 pnpm test
@@ -15,12 +15,6 @@ Run the same static checks as CI with `pnpm lint` and `pnpm type-check`.
 ```bash
 pnpm storybook
 ```
-
-## Held-back dependency updates
-
-- `React < 19` because Nivo is not compatible yet
-  - https://github.com/plouc/nivo
-- `flexsearch < 0.7` due to broken import/export up to at least 0.7.2.
 
 ## Run E2E tests
 

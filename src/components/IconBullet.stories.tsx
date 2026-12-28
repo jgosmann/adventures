@@ -1,6 +1,6 @@
 import IconBulletComponent from "./IconBullet"
 import { faMagic } from "@fortawesome/free-solid-svg-icons"
-import { expect } from "@storybook/test"
+import { expect } from "storybook/test"
 
 export default {
   title: "Controls/Icon Bullet",
