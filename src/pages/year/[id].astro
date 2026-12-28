@@ -7,7 +7,7 @@ export async function getStaticPaths() {
   return new Set(posts.map(post => post.data.date.getFullYear()))
     .values()
     .map(year => ({
-      params: { id: year },
+      params: { id: year.toString() },
       props: { year },
     }))
     .toArray()

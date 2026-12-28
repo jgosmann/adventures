@@ -8,7 +8,7 @@ export async function getStaticPaths() {
     ...Array(Math.ceil(posts.length / pageSize))
       .keys()
       .map(i => ({
-        params: { id: i + 1 },
+        params: { id: (i + 1).toString() },
         props: { page: i + 1 },
       })),
   ]
